@@ -32,11 +32,27 @@
         color: #adb5bd;
       }
       .feature-block {
-        margin-top: 2rem;
-        padding: 1.5rem;
+        margin-top: 2.5rem;
+        padding: 2rem;
         background-color: #2c3034;
-        border-radius: 0.25rem;
+        border-radius: 0.375rem;
         border: 1px solid #343a40;
+      }
+      .feature-block li {
+        margin-bottom: 1.1rem;
+        line-height: 1.7;
+      }
+      .feature-block li:last-child {
+        margin-bottom: 0;
+      }
+      .feature-block a {
+        color: #6cb2eb;
+        text-decoration: none;
+        border-bottom: 1px dotted #6cb2eb;
+      }
+      .feature-block a:hover {
+        color: #9cc7f0;
+        border-bottom-style: solid;
       }
       .hash-text {
         font-family: monospace;
@@ -44,56 +60,205 @@
         color: #adb5bd;
         word-break: break-all;
       }
+      .lead {
+        font-size: 1.35rem;
+        line-height: 1.6;
+      }
+      main p {
+        line-height: 1.7;
+      }
+      h3, h4 {
+        margin-bottom: 1.25rem;
+      }
+
+      /* Language switcher (pure CSS, no JS) */
+      input[name="lang"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .lang-switch label {
+        cursor: pointer;
+        font-size: 0.875rem;
+      }
+      .lang-ru {
+        display: none;
+      }
+      /* When Russian is selected: hide EN, show RU */
+      #lang-ru:checked ~ main .lang-en,
+      #lang-ru:checked ~ footer .lang-en {
+        display: none;
+      }
+      #lang-ru:checked ~ main .lang-ru,
+      #lang-ru:checked ~ footer .lang-ru {
+        display: block;
+      }
+      /* Active label styling */
+      #lang-en:checked ~ main label[for="lang-en"],
+      #lang-ru:checked ~ main label[for="lang-ru"] {
+        background-color: #6c757d;
+        color: #fff;
+      }
     </style>
   </head>
 
   <body>
 
-    <main role="main" class="container mt-5">
-      <h1 class="display-4">EveryCrypt</h1>
-      <p class="lead">A free, independent, open-source file encryptor written in Rust.</p>
-      
-      <p>EveryCrypt provides robust, local-first file encryption using <strong>XChaCha20-Poly1305</strong> for authenticated encryption and <strong>Argon2id</strong> for secure key derivation. The native user interface is built with Slint, ensuring a responsive and lightweight experience without web technologies.</p>
-      
-      <p class="text-danger font-weight-bold">Privacy Guarantee: The application does not use the Internet. It does not connect to any servers and architecturally cannot transmit any data about you or your files.</p>
+    <!-- Language radio inputs (must be siblings of main/footer for CSS selectors) -->
+    <input type="radio" id="lang-en" name="lang" checked>
+    <input type="radio" id="lang-ru" name="lang">
 
-      <div class="feature-block">
-        <h4>Key Features</h4>
-        <ul class="mt-3">
-          <li><strong>Military-Grade Cryptography:</strong> XChaCha20-Poly1305 with extended nonces, Argon2id key derivation, and HKDF for secure key expansion.</li>
-          <li><strong>Memory Safety:</strong> Written in Rust, guaranteeing compile-time memory safety and secure zeroing of sensitive data (keys, passwords) from memory immediately after use.</li>
-          <li><strong>Integrity & Anti-Tampering:</strong> SHA-256 hashing and HMAC for strict file content verification, rollback protection, and secure temporary file management.</li>
-          <li><strong>Duress Mode:</strong> Supports hidden decoy containers accessible via a different password, providing plausible deniability under coercion.</li>
-          <li><strong>Zero Dependencies on Cloud:</strong> Designed as a personal, offline vault. No telemetry, no accounts, no backdoors.</li>
-        </ul>
+    <main role="main" class="container mt-5 text-left">
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-4 mb-0">EveryCrypt</h1>
+        <div class="lang-switch btn-group" role="group">
+          <label for="lang-en" class="btn btn-outline-secondary mb-0">EN</label>
+          <label for="lang-ru" class="btn btn-outline-secondary mb-0">RU</label>
+        </div>
       </div>
 
-      <div class="mt-5">
-        <h3>Downloads (v1.0.0)</h3>
-        <p class="text-muted-light">Pre-compiled binaries for GNU/Linux and Windows. Always verify the SHA256 hash after downloading.</p>
-        
-        <div class="mt-3">
-          <a href="https://github.com/evphrate/everycrypt/releases/download/v1.0.0/everycrypt-linux-v1.0.0-x86-64.elf" class="btn btn-primary btn-lg mr-3 mb-3">
-            Download for Linux (x86_64)
-          </a>
-          <div class="hash-text mb-4">SHA256: 7FAA87CBBF423ABD4E6AF22ABD729A63BA773C069B7C7110B637E8D83B63A778</div>
+      <!-- INTRO -->
+      <div class="lang-en">
+        <p class="lead">A free, independent, open-source file encryptor written in Rust.</p>
+        <p>EveryCrypt provides robust, local-first file encryption using <strong>XChaCha20-Poly1305</strong> for authenticated encryption and <strong>Argon2id</strong> for secure key derivation. The native user interface is built with Slint, ensuring a responsive and lightweight experience without web technologies.</p>
+      </div>
+      <div class="lang-ru">
+        <p class="lead">Бесплатный, независимый файловый шифратор с открытым исходным кодом, написанный на Rust.</p>
+        <p>EveryCrypt обеспечивает надежное локальное шифрование файлов с использованием <strong>XChaCha20-Poly1305</strong> для аутентифицированного шифрования и <strong>Argon2id</strong> для безопасного вывода ключей. Нативный пользовательский интерфейс построен на Slint, что гарантирует быстродействие и легковесность без использования веб-технологий.</p>
+      </div>
 
-          <a href="https://github.com/evphrate/everycrypt/releases/download/v1.0.0/everycrypt-windows-v1.0.0-x86-64.exe" class="btn btn-success btn-lg mr-3 mb-3">
-            Download for Windows (x86_64)
-          </a>
-          <div class="hash-text mb-4">SHA256: A2A2E296D31EFDFC270799309CFD9516F69109EF78492DBD4161922D59D0E108</div>
+      <!-- PRIVACY GUARANTEE (plain text, no card, no checkmark) -->
+      <div class="mt-4">
+        <div class="lang-en">
+          <h5>Privacy Guarantee</h5>
+          <p>The application does not use the Internet. It does not connect to any servers and architecturally cannot transmit any data about you or your files.</p>
+        </div>
+        <div class="lang-ru">
+          <h5>Гарантия приватности</h5>
+          <p>Приложение не использует интернет. Оно не подключается к серверам и архитектурно не может передавать никакие данные о вас или ваших файлах.</p>
+        </div>
+      </div>
+
+      <!-- DOWNLOADS -->
+      <div class="mt-5">
+        <div class="lang-en">
+          <h3>Downloads (v1.0.0)</h3>
+          <p class="text-muted-light">Pre-compiled binaries for GNU/Linux and Windows. Always verify the SHA256 hash after downloading.</p>
+        </div>
+        <div class="lang-ru">
+          <h3>Загрузки (v1.0.0)</h3>
+          <p class="text-muted-light">Скомпилированные бинарные файлы для GNU/Linux и Windows. Всегда проверяйте хеш SHA256 после скачивания.</p>
+        </div>
+
+        <div class="mt-4">
+          <div class="mb-4">
+            <div class="text-muted-light mb-2">GNU/Linux (x86_64)</div>
+            <a href="https://github.com/evphrate/everycrypt/releases/download/v1.0.0/everycrypt-linux-v1.0.0-x86-64.elf" class="btn btn-primary btn-lg mb-2">
+              <span class="lang-en">Download for Linux</span>
+              <span class="lang-ru">Скачать для Linux</span>
+            </a>
+            <div class="hash-text">SHA256: 7FAA87CBBF423ABD4E6AF22ABD729A63BA773C069B7C7110B637E8D83B63A778</div>
+          </div>
+
+          <div class="mb-4">
+            <div class="text-muted-light mb-2">Windows (x86_64)</div>
+            <a href="https://github.com/evphrate/everycrypt/releases/download/v1.0.0/everycrypt-windows-v1.0.0-x86-64.exe" class="btn btn-success btn-lg mb-2">
+              <span class="lang-en">Download for Windows</span>
+              <span class="lang-ru">Скачать для Windows</span>
+            </a>
+            <div class="hash-text">SHA256: A2A2E296D31EFDFC270799309CFD9516F69109EF78492DBD4161922D59D0E108</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURES & CRATES -->
+      <div class="feature-block">
+        <div class="lang-en">
+          <h4>Core Cryptography &amp; Used Crates</h4>
+          <ul class="list-unstyled mt-4">
+            <li>
+              <strong><a href="https://crates.io/crates/argon2" target="_blank" rel="noopener">argon2</a></strong> — Robust key derivation function (Argon2id) with configurable security levels.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/chacha20poly1305" target="_blank" rel="noopener">chacha20poly1305</a></strong> — High-speed authenticated encryption with extended nonces.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/hkdf" target="_blank" rel="noopener">hkdf</a></strong> &amp; <strong><a href="https://crates.io/crates/rand" target="_blank" rel="noopener">rand</a></strong> — Secure key expansion and cryptographically secure random number generation.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/zeroize" target="_blank" rel="noopener">zeroize</a></strong> &amp; <strong><a href="https://crates.io/crates/memsafe" target="_blank" rel="noopener">memsafe</a></strong> — Guarantees secure clearing of sensitive data from memory immediately after use.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/sha2" target="_blank" rel="noopener">sha2</a></strong> &amp; <strong><a href="https://crates.io/crates/hmac" target="_blank" rel="noopener">hmac</a></strong> — Strict file content verification, rollback protection, and anti-tampering for internal state.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/slint" target="_blank" rel="noopener">slint</a></strong> &amp; <strong><a href="https://crates.io/crates/material-icons" target="_blank" rel="noopener">material-icons</a></strong> — Declarative native GUI toolkit with modern visual design.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/rfd" target="_blank" rel="noopener">rfd</a></strong>, <strong><a href="https://crates.io/crates/tempfile" target="_blank" rel="noopener">tempfile</a></strong>, <strong><a href="https://crates.io/crates/path-security" target="_blank" rel="noopener">path-security</a></strong>, <strong><a href="https://crates.io/crates/filetime" target="_blank" rel="noopener">filetime</a></strong>, <strong><a href="https://crates.io/crates/keyring" target="_blank" rel="noopener">keyring</a></strong> — Secure system operations, native file dialogs, atomic writes, path traversal prevention, and OS-native credential storage.
+            </li>
+          </ul>
+        </div>
+        <div class="lang-ru">
+          <h4>Криптография и используемые крейты</h4>
+          <ul class="list-unstyled mt-4">
+            <li>
+              <strong><a href="https://crates.io/crates/argon2" target="_blank" rel="noopener">argon2</a></strong> — Надежная функция вывода ключа (Argon2id) с настраиваемым уровнем безопасности.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/chacha20poly1305" target="_blank" rel="noopener">chacha20poly1305</a></strong> — Высокоскоростное аутентифицированное шифрование с расширенными nonce.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/hkdf" target="_blank" rel="noopener">hkdf</a></strong> и <strong><a href="https://crates.io/crates/rand" target="_blank" rel="noopener">rand</a></strong> — Безопасное расширение ключа и криптографически стойкая генерация случайных чисел.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/zeroize" target="_blank" rel="noopener">zeroize</a></strong> и <strong><a href="https://crates.io/crates/memsafe" target="_blank" rel="noopener">memsafe</a></strong> — Гарантированное безопасное удаление конфиденциальных данных из памяти сразу после использования.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/sha2" target="_blank" rel="noopener">sha2</a></strong> и <strong><a href="https://crates.io/crates/hmac" target="_blank" rel="noopener">hmac</a></strong> — Строгая проверка целостности файлов, защита от отката и защита внутреннего состояния от подделки.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/slint" target="_blank" rel="noopener">slint</a></strong> и <strong><a href="https://crates.io/crates/material-icons" target="_blank" rel="noopener">material-icons</a></strong> — Декларативный нативный GUI-тулкит с современным визуальным дизайном.
+            </li>
+            <li>
+              <strong><a href="https://crates.io/crates/rfd" target="_blank" rel="noopener">rfd</a></strong>, <strong><a href="https://crates.io/crates/tempfile" target="_blank" rel="noopener">tempfile</a></strong>, <strong><a href="https://crates.io/crates/path-security" target="_blank" rel="noopener">path-security</a></strong>, <strong><a href="https://crates.io/crates/filetime" target="_blank" rel="noopener">filetime</a></strong>, <strong><a href="https://crates.io/crates/keyring" target="_blank" rel="noopener">keyring</a></strong> — Безопасные системные операции, нативные диалоги выбора файлов, атомарная запись, предотвращение обхода путей и интеграция с системными хранилищами учетных данных.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- VERIFICATION, FORKS & LICENSE -->
+      <div class="mt-5">
+        <div class="lang-en">
+          <h4>Verification &amp; Security Warning</h4>
+          <p>The source code is always available for review, allowing you to independently verify the truthfulness of all claims. Anyone can fork this project, but <strong>beware of suspicious forks</strong>. Always inspect the code and compile it yourself from the official repository for maximum security.</p>
+          <h4 class="mt-4">License</h4>
+          <p>Licensed under the <strong>GNU General Public License (GPL)</strong>. You are free to copy, distribute, and fork this project, provided the code remains open source and is not sold.</p>
+        </div>
+        <div class="lang-ru">
+          <h4>Проверка и предупреждение о безопасности</h4>
+          <p>Исходный код всегда доступен для изучения, что позволяет вам самостоятельно убедиться в правдивости всех заявлений. Любой может сделать форк этого проекта, но <strong>остерегайтесь сомнительных форков</strong>. Всегда проверяйте код и собирайте его самостоятельно из официального репозитория для максимальной безопасности.</p>
+          <h4 class="mt-4">Лицензия</h4>
+          <p>Лицензировано под <strong>GNU General Public License (GPL)</strong>. Вы можете свободно копировать, распространять и форкать этот проект при условии, что код остается открытым и не продается.</p>
         </div>
 
         <p class="mt-4">
-          <a href="https://github.com/evphrate/everycrypt" class="text-info">View Source Code on GitHub</a> | 
+          <a href="https://github.com/evphrate/everycrypt" class="text-info">GitHub Repository</a> |
           <a href="https://github.com/evphrate/everycrypt/releases" class="text-info">All Releases</a>
         </p>
       </div>
+
     </main>
 
     <footer class="footer">
       <div class="container">
-        <span class="text-muted-light">EveryCrypt is free software: you can copy, distribute, and fork it, provided the code remains open source and unsold.</span>
+        <div class="lang-en">
+          <span class="text-muted-light">EveryCrypt is free software. Keep the code open, keep your data safe.</span>
+        </div>
+        <div class="lang-ru">
+          <span class="text-muted-light">EveryCrypt — свободное программное обеспечение. Сохраняйте код открытым, берегите свои данные.</span>
+        </div>
       </div>
     </footer>
 
