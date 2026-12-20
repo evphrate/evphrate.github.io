@@ -1,1 +1,105 @@
-EveryCrypt Reborn
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="EveryCrypt - Free independent open source file encryptor in Rust">
+    <title>EveryCrypt</title>
+
+    <!-- Bootstrap 4.0.0 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+    <style>
+      html {
+        position: relative;
+        min-height: 100%;
+      }
+      body {
+        margin-bottom: 60px;
+        background-color: #212529;
+        color: #f8f9fa;
+      }
+      .footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 60px;
+        line-height: 60px;
+        background-color: #1a1d20;
+        border-top: 1px solid #343a40;
+      }
+      .text-muted-light {
+        color: #adb5bd;
+      }
+      .feature-block {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background-color: #2c3034;
+        border-radius: 0.25rem;
+        border: 1px solid #343a40;
+      }
+      .hash-text {
+        font-family: monospace;
+        font-size: 0.85rem;
+        color: #adb5bd;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <main role="main" class="container mt-5">
+      <h1 class="display-4">EveryCrypt</h1>
+      <p class="lead">A free, independent, open-source file encryptor written in Rust.</p>
+      
+      <p>EveryCrypt provides robust, local-first file encryption using <strong>XChaCha20-Poly1305</strong> for authenticated encryption and <strong>Argon2id</strong> for secure key derivation. The native user interface is built with Slint, ensuring a responsive and lightweight experience without web technologies.</p>
+      
+      <p class="text-danger font-weight-bold">Privacy Guarantee: The application does not use the Internet. It does not connect to any servers and architecturally cannot transmit any data about you or your files.</p>
+
+      <div class="feature-block">
+        <h4>Key Features</h4>
+        <ul class="mt-3">
+          <li><strong>Military-Grade Cryptography:</strong> XChaCha20-Poly1305 with extended nonces, Argon2id key derivation, and HKDF for secure key expansion.</li>
+          <li><strong>Memory Safety:</strong> Written in Rust, guaranteeing compile-time memory safety and secure zeroing of sensitive data (keys, passwords) from memory immediately after use.</li>
+          <li><strong>Integrity & Anti-Tampering:</strong> SHA-256 hashing and HMAC for strict file content verification, rollback protection, and secure temporary file management.</li>
+          <li><strong>Duress Mode:</strong> Supports hidden decoy containers accessible via a different password, providing plausible deniability under coercion.</li>
+          <li><strong>Zero Dependencies on Cloud:</strong> Designed as a personal, offline vault. No telemetry, no accounts, no backdoors.</li>
+        </ul>
+      </div>
+
+      <div class="mt-5">
+        <h3>Downloads (v1.0.0)</h3>
+        <p class="text-muted-light">Pre-compiled binaries for GNU/Linux and Windows. Always verify the SHA256 hash after downloading.</p>
+        
+        <div class="mt-3">
+          <a href="https://github.com/evphrate/everycrypt/releases/download/v1.0.0/everycrypt-linux-v1.0.0-x86-64.elf" class="btn btn-primary btn-lg mr-3 mb-3">
+            Download for Linux (x86_64)
+          </a>
+          <div class="hash-text mb-4">SHA256: 7FAA87CBBF423ABD4E6AF22ABD729A63BA773C069B7C7110B637E8D83B63A778</div>
+
+          <a href="https://github.com/evphrate/everycrypt/releases/download/v1.0.0/everycrypt-windows-v1.0.0-x86-64.exe" class="btn btn-success btn-lg mr-3 mb-3">
+            Download for Windows (x86_64)
+          </a>
+          <div class="hash-text mb-4">SHA256: A2A2E296D31EFDFC270799309CFD9516F69109EF78492DBD4161922D59D0E108</div>
+        </div>
+
+        <p class="mt-4">
+          <a href="https://github.com/evphrate/everycrypt" class="text-info">View Source Code on GitHub</a> | 
+          <a href="https://github.com/evphrate/everycrypt/releases" class="text-info">All Releases</a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <span class="text-muted-light">EveryCrypt is free software: you can copy, distribute, and fork it, provided the code remains open source and unsold.</span>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 4.0.0 JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+  </body>
+</html>
